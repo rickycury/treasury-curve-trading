@@ -1,0 +1,14 @@
+{
+ "final": true,
+ "note": "Main rule chosen by the owner on 2026-12-29, before any 2015+ strategy result was seen.",
+ "primary": "guide_rule",
+ "variants": {
+  "guide_rule": {"fly": [2, 5, 10], "pca_window": 250, "z_window": 120, "entry": 2.0, "exit": 0.5, "max_hold": 60, "stop_sd": 1e9, "lag": 1},
+  "with_2sd_stop": {"fly": [2, 5, 10], "pca_window": 250, "z_window": 120, "entry": 2.0, "exit": 0.5, "max_hold": 60, "stop_sd": 2.0, "lag": 1},
+  "extreme_entry": {"fly": [2, 5, 10], "pca_window": 250, "z_window": 120, "entry": 3.0, "exit": 0.5, "max_hold": 60, "stop_sd": 1e9, "lag": 1}
+ },
+ "costs": {"half_spread": 0.25, "slip": 0.02, "fee": 2.0, "repo_spread": 0.0005},
+ "descriptive_split": "2021-12-06",
+ "half_spreads": [0.1, 0.25, 0.5],
+ "prediction": "The primary rule loses money after costs at a 0.25bp half-spread."
+}
