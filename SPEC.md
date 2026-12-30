@@ -52,6 +52,7 @@ For each leg and day, with V(curve, age):
 - time = V(yesterday's curve, today's age) - V(yesterday's curve, yesterday's age), split into **carry** (same, at the bond's unchanged own yield) and **roll-down** (the rest)
 - curve = V(today's curve, today's age) - V(yesterday's curve, today's age), split into **level**, **slope**, **curvature** (entry-signal PCs x that day's yield changes x -DV01) and **other** (convexity and ageing)
 - plus **funding**, **bid-ask**, **slippage**, **fees**. The pieces must sum to the total, which is computed separately from start and end values.
+- **Caution:** level and slope mean the entry-day PCA factors, which the hedge cancels by design. If the 2-year, 5-year and 10-year stop moving in those proportions, a plain rise in rates shows up under **curvature**. `note.py` therefore also splits yield P&L into net DV01 x the average yield move, and the rest.
 
 ## 9. Testing order
 1. Everything below uses 1990-2014 only.

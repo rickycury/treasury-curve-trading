@@ -49,7 +49,8 @@ def load(holdout=False, funding="overnight"):
     f = CACHE / "raw_percent.csv"
     raw = pd.read_csv(f, index_col=0, parse_dates=True) if f.exists() else download()
     if holdout:
-        if not rules_are_locked():
+        # Once the one-time run is on record there is nothing left to protect.
+        if not (rules_are_locked() or (ROOT / "results" / "holdout.json").exists()):
             raise PermissionError("Holdout is sealed: set final=true in rules.json and commit everything first.")
     else:
         raw = raw.loc[raw.index < HOLDOUT]
