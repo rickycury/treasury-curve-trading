@@ -76,7 +76,7 @@ python charts.py
 python note.py
 ```
 
-Each step takes seconds on a recent laptop, and the tests take about 15. The saved tables should come back unchanged. Git will list `results/vol_surface.html` as changed because Plotly gives the chart a new random ID each time.
+Each step takes seconds on a recent laptop, and the tests take about 15. The saved tables should come back unchanged. Git will list two files as changed even though their content is the same: `results/vol_surface.html` gets a new random ID each time, and `note.pdf` gets a new date stamp.
 
 The one-time test won't run again. `python holdout.py` stops and points you to the saved result. I did that on purpose: once you change a rule after seeing 2015–2026, you can't test it fairly on those years.
 
