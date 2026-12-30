@@ -159,7 +159,7 @@ def build():
     tr = I["by_reason"]
     S = [
         para("The 5-year looks rich, but I would not sell it", H1),
-        para(f"Ricky Cury, {L['last']:%B %Y}<br/>US Treasury 2s5s10s butterfly. Data to {L['last']:%d %B %Y}. Backtest research on public data; not investment advice.", SM),
+        para(f"Ricardo Cury, {L['last']:%B %Y}<br/>US Treasury 2s5s10s butterfly. Data to {L['last']:%d %B %Y}. Backtest research on public data; not investment advice.", SM),
         para("1. The call", H2),
         para(f"<b>No trade over the next three months.</b> The model says to sell the 5-year against the 2-year and 10-year. I would pass. The same rule lost "
              f"{abs(g['per_trade_bp']):.1f}bp per trade in a sealed 2015–2026 test, and it lost money even before trading costs."),
@@ -210,7 +210,7 @@ def build():
              "On the data, prices of actual bonds or futures would have to show that the snap-back can be captured on the day, at all-in costs near 0.1bp per leg."),
     ]
     SimpleDocTemplate(str(data.ROOT / "note.pdf"), pagesize=letter, leftMargin=0.8 * inch, rightMargin=0.8 * inch, topMargin=0.5 * inch, bottomMargin=0.45 * inch,
-                      title="2s5s10s butterfly: why I would not sell the 5-year", author="Ricky Cury").build(S)
+                      title="2s5s10s butterfly: why I would not sell the 5-year", author="Ricardo Cury").build(S)
     return n
 
 
